@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard - Emotion Music Player</title>
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <!-- Custom CSS -->
+    <style>
+        .content-wrapper { background: #1a1a2e; }
+        .main-header { background: #16213e; border: none; }
+        .main-header .navbar-nav .nav-link { color: #fff; }
+        .main-sidebar { background: #0f3460; }
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active { background: #e94560; }
+        .brand-link { background: #16213e; border: none; }
+        .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .card-header { background: transparent; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .card-title { color: #fff; }
+        .text-muted { color: rgba(255,255,255,0.6) !important; }
+        .table { color: #fff; }
+        .table thead th { border-color: rgba(255,255,255,0.1); }
+        .table td, .table th { border-color: rgba(255,255,255,0.05); }
+        .small-box { color: #fff; }
+        .small-box.bg-info { background: linear-gradient(135deg, #3498db, #2980b9) !important; }
+        .small-box.bg-success { background: linear-gradient(135deg, #51cf66, #40c057) !important; }
+        .small-box.bg-warning { background: linear-gradient(135deg, #ffd93d, #f1c40f) !important; }
+        .small-box.bg-danger { background: linear-gradient(135deg, #e94560, #c23a51) !important; }
+        .form-control { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff; }
+        .form-control:focus { background: rgba(255,255,255,0.15); border-color: #e94560; color: #fff; }
+        .btn-primary { background: #e94560; border-color: #e94560; }
+        .btn-primary:hover { background: #c23a51; border-color: #c23a51; }
+        .nav-sidebar .nav-link { color: rgba(255,255,255,0.8); }
+        .nav-sidebar .nav-link:hover { background: rgba(255,255,255,0.1); }
+        .badge-happy { background: #ffd93d; color: #000; }
+        .badge-sad { background: #6c9bcf; }
+        .badge-angry { background: #e94560; }
+        .badge-neutral { background: #a8a8a8; }
+        .content-header h1 { color: #fff; }
+        .breadcrumb-item a { color: #e94560; }
+        .breadcrumb-item.active { color: rgba(255,255,255,0.6); }
+    </style>
+</head>
+<body class="hold-transition sidebar-mini dark-mode">
+<div class="wrapper">
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-dark">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+            </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="#" class="brand-link">
+            <i class="fas fa-music brand-image" style="font-size: 24px; margin: 0 15px;"></i>
+            <span class="brand-text font-weight-light">Emotion Music</span>
+        </a>
+        <div class="sidebar">
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" data-section="dashboard">
+                            <i class="nav-icon fas fa-tachometer-alt"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="songs">
+                            <i class="nav-icon fas fa-music"></i>
+                            <p>Manage Songs</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="users">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>Manage Users</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="emotions">
+                            <i class="nav-icon fas fa-brain"></i>
+                            <p>Emotion Logs</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" data-section="playback">
+                            <i class="nav-icon fas fa-play-circle"></i>
+                            <p>Playback Logs</p>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+        <!-- Dashboard Section -->
+        <section id="section-dashboard" class="content-section">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                </div>
+            </div>
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-info">
+                                <div class="inner">
+                                    <h3 id="statUsers">0</h3>
+                                    <p>Total Users</p>
+                                </div>
+                                <div class="icon"><i class="fas fa-users"></i></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-success">
+                                <div class="inner">
+                                    <h3 id="statSongs">0</h3>
+                                    <p>Total Songs</p>
+                                </div>
+                                <div class="icon"><i class="fas fa-music"></i></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-warning">
+                                <div class="inner">
+                                    <h3 id="statPlaybacks">0</h3>
+                                    <p>Playbacks Today</p>
+                                </div>
+                                <div class="icon"><i class="fas fa-play"></i></div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-6">
+                            <div class="small-box bg-danger">
+                                <div class="inner">
+                                    <h3 id="statEmotions">4</h3>
+                                    <p>Emotion Types</p>
+                                </div>
+                                <div class="icon"><i class="fas fa-brain"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title"><i class="fas fa-music"></i> Songs by Mood</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div id="songsByMood"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title"><i class="fas fa-brain"></i> Recent Emotions (24h)</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div id="recentEmotions"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Songs Section -->
+        <section id="section-songs" class="content-section" style="display:none;">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <h1><i class="fas fa-music"></i> Manage Songs</h1>
+                </div>
+            </div>
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Upload New Song</h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="uploadForm" enctype="multipart/form-data">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Song Title</label>
+                                            <input type="text" class="form-control" name="title" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Artist</label>
+                                            <input type="text" class="form-control" name="artist">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>Mood</label>
+                                            <select class="form-control" name="mood" required>
+                                                <option value="happy">Happy</option>
+                                                <option value="sad">Sad</option>
+                                                <option value="angry">Angry</option>
+                                                <option value="neutral">Neutral</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Audio File</label>
+                                            <input type="file" class="form-control" name="song_file" accept="audio/*" required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-1">
+                                        <div class="form-group">
+                                            <label>&nbsp;</label>
+                                            <button type="submit" class="btn btn-primary btn-block">Upload</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Song Library</h3>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Artist</th>
+                                        <th>Mood</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="songsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Users Section -->
+        <section id="section-users" class="content-section" style="display:none;">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <h1><i class="fas fa-users"></i> Manage Users</h1>
+                </div>
+            </div>
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="card">
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Full Name</th>
+                                        <th>Status</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Emotion Logs Section -->
+        <section id="section-emotions" class="content-section" style="display:none;">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <h1><i class="fas fa-brain"></i> Emotion Detection Logs</h1>
+                </div>
+            </div>
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="card">
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User</th>
+                                        <th>Emotion</th>
+                                        <th>Confidence</th>
+                                        <th>Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="emotionLogsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Playback Logs Section -->
+        <section id="section-playback" class="content-section" style="display:none;">
+            <div class="content-header">
+                <div class="container-fluid">
+                    <h1><i class="fas fa-play-circle"></i> Playback Logs</h1>
+                </div>
+            </div>
+            <section class="content">
+                <div class="container-fluid">
+                    <div class="card">
+                        <div class="card-body table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>User</th>
+                                        <th>Song</th>
+                                        <th>Emotion</th>
+                                        <th>Action</th>
+                                        <th>Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="playbackLogsTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <footer class="main-footer" style="background: #16213e; color: rgba(255,255,255,0.6); border: none;">
+        <strong>Voice-Activated Music Player with Emotion Detection</strong> - Capstone Project
+    </footer>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,6 @@
+flask
+flask-cors
+opencv-python
+numpy>=2.4.0
+mediapipe
+fer

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Emotion Music Player</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-card">
+            <div class="logo">
+                <i class="fas fa-user-shield"></i>
+                <h1>Admin Panel</h1>
+                <p>Emotion Music Player Management</p>
+            </div>
+
+            <form id="adminLoginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="username">Admin Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+
+            <div class="admin-link">
+                <a href="../index.html"><i class="fas fa-arrow-left"></i> Back to User Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '../../backend/php';
+        
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            try {
+                const formData = new FormData();
+                formData.append('action', 'admin_login');
+                formData.append('username', username);
+                formData.append('password', password);
+                
+                const response = await fetch(`${API_BASE}/auth.php`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorDiv.textContent = data.error || 'Login failed';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Connection error. Please try again.';
+            }
+        });
+        
+        // Check if already logged in
+        async function checkSession() {
+            try {
+                const response = await fetch(`${API_BASE}/auth.php?action=check_session`);
+                const data = await response.json();
+                
+                if (data.logged_in && data.type === 'admin') {
+                    window.location.href = 'dashboard.html';
+                }
+            } catch (error) {
+                console.log('Session check failed');
+            }
+        }
+        
+        checkSession();
+    </script>
+</body>
+</html>
+

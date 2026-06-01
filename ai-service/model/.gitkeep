@@ -1,0 +1,4 @@
+# Model Directory
+# Place your pre-trained emotion detection model here (emotion_model.h5)
+# The system will work without it using feature-based detection
+
